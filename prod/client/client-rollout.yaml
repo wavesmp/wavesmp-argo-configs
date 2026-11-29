@@ -5,7 +5,7 @@ metadata:
   name: waves-client-web-prod
   labels:
     app.kubernetes.io/instance: waves-client-web-prod
-    app.kubernetes.io/version: b5f43575b25d021296ff4a828eeb7e5dbb383409
+    app.kubernetes.io/version: c63056e53aac9dc3de7085f9cf42422f72265877
 spec:
   replicas: 2
   strategy:
@@ -61,10 +61,10 @@ spec:
       labels:
         app: waves-client-web-prod
         jettison-app: waves-client-web-prod
-        app.kubernetes.io/version: b5f43575b25d021296ff4a828eeb7e5dbb383409
+        app.kubernetes.io/version: c63056e53aac9dc3de7085f9cf42422f72265877
     spec:
       containers:
-      - image: ghcr.io/wavesmp/wavesmp/client:b5f43575b25d021296ff4a828eeb7e5dbb383409
+      - image: ghcr.io/wavesmp/wavesmp/client:c63056e53aac9dc3de7085f9cf42422f72265877
         name: waves-client-web
         ports:
         - containerPort: 80
