@@ -4,7 +4,7 @@ metadata:
   name: client-integration-test
   namespace: wavesmp
   labels:
-    app.kubernetes.io/version: 3eb0fe1e429b4d3c479ab450c131ab21119447f8
+    app.kubernetes.io/version: 9a3a3f7c52f29042975f8395bfac6be141541d4d
 spec:
   args:
   - name: service-name
@@ -20,13 +20,13 @@ spec:
             metadata:
               labels:
                 app: client-integration-test
-                app.kubernetes.io/version: 3eb0fe1e429b4d3c479ab450c131ab21119447f8
+                app.kubernetes.io/version: 9a3a3f7c52f29042975f8395bfac6be141541d4d
                 app-under-test: "{{args.app-under-test}}"
                 jettison-app: "{{args.app-under-test}}"
             spec:
               containers:
               - name: client-integration-test
-                image: ghcr.io/wavesmp/wavesmp/client-integration-test:3eb0fe1e429b4d3c479ab450c131ab21119447f8
+                image: ghcr.io/wavesmp/wavesmp/client-integration-test:9a3a3f7c52f29042975f8395bfac6be141541d4d
                 env:
                 - name: PLAYWRIGHT_BASE_URL
                   value: "http://{{args.service-name}}"
