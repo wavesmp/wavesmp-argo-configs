@@ -4,7 +4,7 @@ metadata:
   name: server-integration-test
   namespace: wavesmp
   labels:
-    app.kubernetes.io/version: 872752266038d1915ccaf767b43e78f32216dead
+    app.kubernetes.io/version: 0b144ea0283f96839025979af2dab5bb147d32fd
 spec:
   args:
   - name: service-name
@@ -20,13 +20,13 @@ spec:
             metadata:
               labels:
                 app: server-integration-test
-                app.kubernetes.io/version: 872752266038d1915ccaf767b43e78f32216dead
+                app.kubernetes.io/version: 0b144ea0283f96839025979af2dab5bb147d32fd
                 app-under-test: "{{args.app-under-test}}"
                 jettison-app: "{{args.app-under-test}}"
             spec:
               containers:
               - name: server-integration-test
-                image: ghcr.io/wavesmp/wavesmp/server-integration-test:872752266038d1915ccaf767b43e78f32216dead
+                image: ghcr.io/wavesmp/wavesmp/server-integration-test:0b144ea0283f96839025979af2dab5bb147d32fd
                 env:
                 - name: WAVESMP_TEST_HOST
                   value: "{{args.service-name}}"
