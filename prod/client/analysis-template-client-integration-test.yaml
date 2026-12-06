@@ -27,7 +27,9 @@ spec:
               containers:
               - name: client-integration-test
                 image: ghcr.io/wavesmp/wavesmp/client-integration-test:8b5847554d4affa2c148f8b0ea76903c860a1770
-                args:
-                - "./integration-test.sh"
-                - "http://{{args.service-name}}"
+                env:
+                - name: PLAYWRIGHT_BASE_URL
+                  value: "http://{{args.service-name}}"
+                - name: CI
+                  value: "true"
               restartPolicy: Never
