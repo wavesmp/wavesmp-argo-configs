@@ -5,7 +5,7 @@ metadata:
   name: waves-server-rust-prod
   labels:
     app.kubernetes.io/instance: waves-server-rust-prod
-    app.kubernetes.io/version: 5fef6c20f0d6b045f2e97eff0b3f94528a8112d7
+    app.kubernetes.io/version: 939af41bb27ba4a384fb895f2df8a0b47e4f73ba
 spec:
   replicas: 2
   strategy:
@@ -60,10 +60,10 @@ spec:
       labels:
         app: waves-server-rust-prod
         jettison-app: waves-server-rust-prod
-        app.kubernetes.io/version: 5fef6c20f0d6b045f2e97eff0b3f94528a8112d7
+        app.kubernetes.io/version: 939af41bb27ba4a384fb895f2df8a0b47e4f73ba
     spec:
       containers:
-      - image: ghcr.io/wavesmp/wavesmp/server:5fef6c20f0d6b045f2e97eff0b3f94528a8112d7
+      - image: ghcr.io/wavesmp/wavesmp/server:939af41bb27ba4a384fb895f2df8a0b47e4f73ba
         name: waves-server-rust
         env:
         - name: RUST_LOG
