@@ -29,7 +29,7 @@ spec:
           - templateName: server-integration-test
           args:
           - name: service-name
-            value: waves-server-rust-prod-canary-service
+            value: "waves-server-rust-prod-canary-service:16244"
           - name: app-under-test
             value: waves-server-rust-prod
       # 2) Pause 1m after integation test
