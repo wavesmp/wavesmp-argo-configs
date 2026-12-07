@@ -32,4 +32,30 @@ spec:
                   value: "http://{{args.service-name}}"
                 - name: CI
                   value: "true"
+                - name: AWS_DEFAULT_REGION
+                  value: us-west-1
+                - name: AWS_ACCESS_KEY_ID
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-access
+                      key: accessKey
+                - name: AWS_SECRET_ACCESS_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: s3-access
+                      key: secretKey
+                - name: S3_BUCKET
+                  value: argo.osoriano.com
+                - name: ROLLOUT_NAMESPACE
+                  value: wavesmp
+                - name: ROLLOUT_NAME
+                  value: "{{args.app-under-test}}"
+                - name: ROLLOUT_VERSION
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.labels['app.kubernetes.io/version']
+                - name: POD_NAME
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.name
               restartPolicy: Never
